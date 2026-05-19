@@ -1,4 +1,24 @@
+import emailjs from "@emailjs/browser";
 function App() {
+  const sendEmail = (e) => {
+  e.preventDefault();
+
+  emailjs.sendForm(
+    "service_mv643bg",
+    "template_xcqtr23",
+    e.target,
+    "QkHP0I0_CYeZGAOTP"
+  )
+  .then(() => {
+    alert("Message Sent Successfully!");
+  })
+  .catch((error) => {
+  console.log("ERROR:", error);
+  alert(error.text || "Failed to send message");
+});
+
+  e.target.reset();
+};
   return (
     <div className="bg-black text-white min-h-screen font-sans">
 
@@ -202,35 +222,55 @@ function App() {
       </section>
 
       {/* Contact */}
-      <section
-        id="contact"
-        className="px-10 py-20 text-center"
-      >
+      {/* Contact */}
+<section
+  id="contact"
+  className="px-10 py-20 text-center"
+>
 
-        <h2 className="text-4xl font-bold mb-10 text-cyan-400">
-          Contact Me
-        </h2>
+  <h2 className="text-4xl font-bold mb-10 text-cyan-400">
+    Contact Me
+  </h2>
 
-        <div className="space-y-4 text-lg text-gray-400">
+  <form
+    onSubmit={sendEmail}
+    className="max-w-2xl mx-auto space-y-6"
+  >
 
-          <p>
-            Email:
-            gondisudeepthireddy@gmail.com
-          </p>
+    <input
+      type="text"
+      name="name"
+      placeholder="Your Name"
+      required
+      className="w-full p-4 rounded-xl bg-gray-900 border border-gray-700"
+    />
 
-          <p>
-            Phone:
-            8790461384
-          </p>
+    <input
+      type="email"
+      name="email"
+      placeholder="Your Email"
+      required
+      className="w-full p-4 rounded-xl bg-gray-900 border border-gray-700"
+    />
 
-          <p>
-            GitHub:
-            github.com/Sudeepthi-23
-          </p>
+    <textarea
+      name="message"
+      placeholder="Your Message"
+      rows="5"
+      required
+      className="w-full p-4 rounded-xl bg-gray-900 border border-gray-700"
+    ></textarea>
 
-        </div>
+    <button
+      type="submit"
+      className="bg-cyan-400 text-black px-8 py-4 rounded-xl font-semibold hover:bg-cyan-300 transition"
+    >
+      Send Message
+    </button>
 
-      </section>
+  </form>
+
+</section>
 
     </div>
   );
